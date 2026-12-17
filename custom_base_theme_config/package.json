@@ -1,0 +1,7 @@
+{
+  "name": "@module/custom_base_theme_config",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "webpack"
+  }
+}

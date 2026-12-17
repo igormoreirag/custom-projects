@@ -1,0 +1,5 @@
+services:
+  custom_base_theme_config.theme_css_variables:
+    class: Drupal\custom_base_theme_config\Service\ThemeCssVariableGenerator
+    arguments:
+      - "@config.factory"

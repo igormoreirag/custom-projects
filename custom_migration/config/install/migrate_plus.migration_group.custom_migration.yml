@@ -1,0 +1,13 @@
+langcode: en
+status: true
+dependencies:
+  module:
+  - custom_migration
+id: custom_migration
+label: 'Import from Drupal 7'
+description: 'Migrations originally generated from drush migrate-upgrade --configure-only'
+source_type: 'Drupal 7'
+module: custom_migration
+shared_configuration:
+  source:
+    key: migrate

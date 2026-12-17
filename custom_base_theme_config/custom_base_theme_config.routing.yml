@@ -1,0 +1,22 @@
+custom_base_theme_config.settings:
+  path: "/admin/appearance/custom_base_theme_config/settings"
+  defaults:
+    _form: '\Drupal\custom_base_theme_config\Form\CustomBaseThemeConfigForm'
+    _title: "Theme Color Settings"
+  requirements:
+    _permission: "administer site configuration"
+
+custom_base_theme_config.color_palette:
+  path: "/admin/appearance/custom_base_theme_config/color-palette"
+  defaults:
+    _form: '\Drupal\custom_base_theme_config\Form\ColorPaletteConfigForm'
+    _title: "Color Palettes"
+  requirements:
+    _permission: "administer site configuration"
+
+custom_base_theme_config.css-variables:
+  path: "/assets/css/theme-css-variables.css"
+  defaults:
+    _controller: '\Drupal\custom_base_theme_config\Controller\ThemeCssVariablesController::render'
+  requirements:
+    _access: "TRUE"

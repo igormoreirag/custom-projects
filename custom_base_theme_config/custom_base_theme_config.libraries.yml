@@ -1,0 +1,15 @@
+admin_theme_settings:
+  css:
+    theme:
+      public/css/admin-theme-settings.css: {}
+  js:
+    public/js/admin-theme-settings.js: {}
+
+theme_css_variables:
+  css:
+    theme:
+      /assets/css/theme-css-variables.css: { preprocess: false, minified: true }
+
+admin_date_settings:
+  js:
+    public/js/admin-date-settings.js: {}

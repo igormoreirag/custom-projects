@@ -1,0 +1,13 @@
+.offcanvas {
+  --bs-offcanvas-width: #{$offcanvas-width};
+
+  background-color: var(--bs-body-bg);
+
+  body.main-nav-open & {
+    top: calc($navbar-height-mobile + 1px);
+  }
+
+  @include media-breakpoint-up(md) {
+    --bs-offcanvas-width: #{$offcanvas-md-width};
+  }
+}

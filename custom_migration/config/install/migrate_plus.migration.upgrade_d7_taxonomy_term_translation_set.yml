@@ -1,0 +1,46 @@
+langcode: en
+status: true
+dependencies: {  }
+id: upgrade_d7_taxonomy_term_translation_set
+class: Drupal\migrate\Plugin\Migration
+field_plugin_method: null
+cck_plugin_method: null
+migration_tags:
+  - 'Drupal 7'
+  - Content
+  - Multilingual
+migration_group: custom_migration
+label: 'Taxonomy term translation set'
+source:
+  plugin: d7_taxonomy_term_entity_translation_set
+  translations: true
+process:
+  tid:
+    - plugin: get
+      source: ttd2_tid
+  langcode:
+    -
+      plugin: get
+      source: language
+  vid:
+    - plugin: default_value
+      default_value: category
+  name:
+    - plugin: get
+      source: name
+  field_description/value:
+    - plugin: get
+      source: description
+  field_description/format:
+    - plugin: get
+      source: format
+  path/alias:
+    plugin: generate_alias
+    source: tid
+destination:
+  plugin: 'entity:taxonomy_term'
+  translations: true
+  default_bundle: category
+migration_dependencies:
+  required: {}
+  optional: {}

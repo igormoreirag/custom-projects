@@ -1,0 +1,49 @@
+<?php
+
+/**
+ * @file
+ * Primary module hooks for Custom Migration module.
+ */
+
+use Drupal\Core\File\Exception\FileException;
+use Drupal\Core\File\FileSystemInterface;
+use Drupal\migrate\MigrateSkipRowException;
+use Drupal\migrate\Plugin\MigrateSourceInterface;
+use Drupal\migrate\Plugin\MigrationInterface;
+use Drupal\migrate\Row;
+
+/**
+ * Creates migrations directories in the public file system.
+ */
+function custom_migration_update_8002() {
+  $directories = ['public://files-2023', 'public://authors', 'public://field/image', 'public://uploaded'];
+
+  foreach ($directories as $directory) {
+    // Check if the directory already exists.
+    if (file_exists($directory)) {
+      continue;
+    }
+
+    // Prepare the directory, creating it if necessary.
+    if (!\Drupal::service('file_system')->prepareDirectory($directory, FileSystemInterface::CREATE_DIRECTORY)) {
+      throw new FileException(sprintf('Could not create directory %s', $directory));
+    }
+  }
+
+  return t('Created directories: %directories', ['%directories' => implode(', ', $directories)]);
+}
+
+/**
+ * Implements hook_migrate_prepare_row().
+ */
+function custom_migration_migrate_prepare_row(Row $row, MigrateSourceInterface $source, MigrationInterface $migration) {
+  $migration_id = $migration->id();
+  switch ($migration_id) {
+    case 'upgrade_d7_taxonomy_term_categories':
+      $i18n_tsid = $row->getSourceProperty('i18n_tsid');
+      if ($i18n_tsid != 0) {
+        throw new MigrateSkipRowException('', TRUE);
+      }
+      break;
+  }
+}

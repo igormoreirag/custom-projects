@@ -1,0 +1,108 @@
+langcode: en
+status: true
+dependencies: {  }
+id: upgrade_d7_node_complete_authors
+class: Drupal\node\Plugin\migrate\D7NodeTranslation
+field_plugin_method: null
+cck_plugin_method: null
+migration_tags:
+  - 'Drupal 7'
+  - Content
+migration_group: custom_migration
+label: 'Node complete (Authors, Staff and Personnel)'
+source:
+  plugin: d7_node_complete
+  node_type: authors
+process:
+  langcode:
+    -
+      plugin: default_value
+      source: language
+      default_value: en
+  title:
+    -
+      plugin: get
+      source: title
+  uid:
+    plugin: default_value
+    default_value: 1
+  status:
+    -
+      plugin: get
+      source: status
+  created:
+    -
+      plugin: get
+      source: created
+  changed:
+    -
+      plugin: get
+      source: timestamp
+  promote:
+    -
+      plugin: get
+      source: promote
+  sticky:
+    -
+      plugin: get
+      source: sticky
+  content_translation_source:
+    -
+      plugin: get
+      source: source_langcode
+  body/value:
+    plugin: img_handler
+    source: body/0/value
+    default_value: ''
+    strict: true
+  body/summary:
+    plugin: callback
+    callable: strip_tags
+    source: body/0/summary
+  body/format:
+    plugin: default_value
+    default_value: full_html
+  field_last_name:
+    -
+      plugin: get
+      source: field_author_last_name
+  field_phone_number:
+    -
+      plugin: get
+      source: field_phone_number
+  field_social_links:
+    -
+      plugin: social_links
+  field_email_address:
+    -
+      plugin: sub_process
+      source: field_email
+      process:
+        value: email
+  field_job_title:
+    -
+      plugin: get
+      source: field_title_designation
+  field_main_media:
+    -
+      plugin: file_to_media
+      source: field_image/0/fid
+  path/alias:
+    plugin: get
+    source: alias
+  path/langcode:
+    plugin: get
+    source: langcode
+  publish_on:
+    -
+      plugin: get
+      source: scheduler_publish_on
+  unpublish_on:
+    -
+      plugin: get
+      source: scheduler_unpublish_on
+destination:
+  plugin: 'entity_complete:node'
+  translations: true
+  default_bundle: people
+migration_dependencies: null

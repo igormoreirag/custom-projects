@@ -1,0 +1,31 @@
+<?php
+
+/**
+ * @file
+ * Install module hooks for Custom Migration module.
+ */
+
+use Drupal\Core\File\Exception\FileException;
+use Drupal\Core\File\FileSystemInterface;
+
+/**
+ * Implements hook_install().
+ */
+function custom_migration_install() {
+  $directories = ['public://files-2023', 'public://authors', 'public://field/image', 'public://uploaded'];
+  $messenger = \Drupal::messenger();
+
+  foreach ($directories as $directory) {
+    // Check if the directory already exists.
+    if (file_exists($directory)) {
+      continue;
+    }
+
+    // Prepare the directory, creating it if necessary.
+    if (!\Drupal::service('file_system')->prepareDirectory($directory, FileSystemInterface::CREATE_DIRECTORY)) {
+      throw new FileException(sprintf('Could not create directory %s', $directory));
+    }
+  }
+
+  $messenger->addMessage(t('Created directories: %directories', ['%directories' => implode(', ', $directories)]));
+}

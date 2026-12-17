@@ -1,0 +1,188 @@
+custom_base_theme_config.settings:
+  type: config_object
+  label: 'Custom Base Theme Config'
+  mapping:
+    allow_custom_color_selection:
+      type: boolean
+      label: 'Allow custom color selection'
+    color_palette:
+      type: mapping
+      label: 'Color palette collections'
+      mapping:
+        default:
+          type: sequence
+          label: 'Default palette'
+          sequence:
+            type: string
+            label: 'Color palette'
+        primary_color:
+          type: sequence
+          label: 'Primary color palette'
+          sequence:
+            type: string
+            label: 'Color palette'
+        background_color:
+          type: sequence
+          label: 'Background color palette'
+          sequence:
+            type: string
+            label: 'Color palette'
+        text_color:
+          type: sequence
+          label: 'Text color palette'
+          sequence:
+            type: string
+            label: 'Color palette'
+        link_color:
+          type: sequence
+          label: 'Link color palette'
+          sequence:
+            type: string
+            label: 'Color palette'
+        link_hover_color:
+          type: sequence
+          label: 'Link hover color palette'
+          sequence:
+            type: string
+            label: 'Color palette'
+        heading_color:
+          type: sequence
+          label: 'Heading color palette'
+          sequence:
+            type: string
+            label: 'Color palette'
+        secondary_background_color:
+          type: sequence
+          label: 'Secondary background color palette'
+          sequence:
+            type: string
+            label: 'Color palette'
+        secondary_background_text_color:
+          type: sequence
+          label: 'Secondary background text color palette'
+          sequence:
+            type: string
+            label: 'Color palette'
+        secondary_background_link_color:
+          type: sequence
+          label: 'Secondary background link color palette'
+          sequence:
+            type: string
+            label: 'Color palette'
+        secondary_background_link_hover_color:
+          type: sequence
+          label: 'Secondary background link hover color palette'
+          sequence:
+            type: string
+            label: 'Color palette'
+        secondary_background_heading_color:
+          type: sequence
+          label: 'Secondary background heading color palette'
+          sequence:
+            type: string
+            label: 'Color palette'
+        input_background_color:
+          type: sequence
+          label: 'Input background color palette'
+          sequence:
+            type: string
+            label: 'Color palette'
+        section_content_color:
+          type: sequence
+          label: 'Section content color palette'
+          sequence:
+            type: string
+            label: 'Color palette'
+        header_color:
+          type: sequence
+          label: 'Header color palette'
+          sequence:
+            type: string
+            label: 'Color palette'
+        navigation_link_color:
+          type: sequence
+          label: 'Navigation link color palette'
+          sequence:
+            type: string
+            label: 'Color palette'
+        navigation_link_hover_color:
+          type: sequence
+          label: 'Navigation link hover color palette'
+          sequence:
+            type: string
+            label: 'Color palette'
+        navigation_dropdown_link_color:
+          type: sequence
+          label: 'Navigation dropdown link color palette'
+          sequence:
+            type: string
+            label: 'Color palette'
+        navigation_dropdown_link_hover_color:
+          type: sequence
+          label: 'Navigation dropdown link hover color palette'
+          sequence:
+            type: string
+            label: 'Color palette'
+        navigation_dropdown_background_color:
+          type: sequence
+          label: 'Navigation dropdown background color palette'
+          sequence:
+            type: string
+            label: 'Color palette'
+        card_background_color:
+          type: sequence
+          label: 'Card background color palette'
+          sequence:
+            type: string
+            label: 'Color palette'
+        card_text_color:
+          type: sequence
+          label: 'Card text color palette'
+          sequence:
+            type: string
+            label: 'Color palette'
+        legacy_card_background_color:
+          type: sequence
+          label: 'Legacy card background color palette'
+        legacy_card_text_color:
+          type: sequence
+          label: 'Legacy card text color palette'
+          sequence:
+            type: string
+            label: 'Color palette'
+        footer_color:
+          type: sequence
+          label: 'Footer color palette'
+          sequence:
+            type: string
+            label: 'Color palette'
+        footer_section_color:
+          type: sequence
+          label: 'Footer section color palette'
+          sequence:
+            type: string
+            label: 'Color palette'
+        footer_text_color:
+          type: sequence
+          label: 'Footer text color palette'
+          sequence:
+            type: string
+            label: 'Color palette'
+        footer_link_color:
+          type: sequence
+          label: 'Footer link color palette'
+          sequence:
+            type: string
+            label: 'Color palette'
+        footer_link_hover_color:
+          type: sequence
+          label: 'Footer link hover color palette'
+          sequence:
+            type: string
+            label: 'Color palette'
+        footer_heading_color:
+          type: sequence
+          label: 'Footer heading color palette'
+          sequence:
+            type: string
+            label: 'Color palette'

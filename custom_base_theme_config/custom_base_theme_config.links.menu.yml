@@ -1,0 +1,15 @@
+# custom_base_theme_config.links.menu.yml
+
+custom_base_theme_config.settings:
+  title: "Theme Color Settings"
+  description: "Configure global theme color settings."
+  route_name: custom_base_theme_config.settings
+  parent: system.theme_settings
+  weight: 20
+
+custom_base_theme_config.color_palette:
+  title: "Color Palettes"
+  description: "Define the reusable color palette options."
+  route_name: custom_base_theme_config.color_palette
+  parent: system.admin_config_ui
+  weight: 21

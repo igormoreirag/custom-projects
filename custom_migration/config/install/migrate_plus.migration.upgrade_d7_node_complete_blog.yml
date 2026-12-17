@@ -1,0 +1,111 @@
+langcode: en
+status: true
+dependencies: {  }
+id: upgrade_d7_node_complete_blog
+class: Drupal\node\Plugin\migrate\D7NodeTranslation
+field_plugin_method: null
+cck_plugin_method: null
+migration_tags:
+  - 'Drupal 7'
+  - Content
+migration_group: custom_migration
+label: 'Node complete (Blog entry)'
+source:
+  plugin: d7_node_complete
+  node_type: blog
+process:
+  langcode:
+    - plugin: static_map
+      source: language
+      map:
+        "und": "en"
+        "en": "en"
+        "fr": "fr"
+
+  title:
+    -
+      plugin: get
+      source: title
+  uid:
+    -
+      plugin: default_value
+      default_value: 1
+  status:
+    -
+      plugin: get
+      source: status
+  created:
+    -
+      plugin: get
+      source: created
+  changed:
+    -
+      plugin: get
+      source: timestamp
+
+  field_main_media:
+    - plugin: file_to_media
+      source: field_image/0/fid
+
+  body/value:
+    - plugin: img_handler
+      source: body/0/value
+    - plugin: default_value
+      default_value: ''
+      strict: true
+
+  body/summary:
+    plugin: callback
+    callable: strip_tags
+    source: body/0/summary
+
+  body/format:
+    plugin: default_value
+    default_value: full_html
+
+  field_content_author_s:
+    plugin: author_migration_lookup
+    source: field_content_author
+
+  field_category:
+    plugin: sub_process
+    source: field_blog_category
+    process:
+      target_id:
+        plugin: migration_lookup
+        migration: upgrade_d7_taxonomy_term_blog_categories
+        source: tid
+
+  field_commentary_tags:
+    - plugin: sub_process
+      source: field_tags
+      process:
+        target_id:
+          plugin: migration_lookup
+          migration: upgrade_d7_taxonomy_term_tags
+          source: tid
+
+  content_translation_source:
+    -
+      plugin: get
+      source: source_langcode
+
+  field_posted_date:
+    - plugin: format_date
+      from_format: 'U'
+      to_format: 'Y-m-d\TH:i:s'
+      source: created
+
+  field_publication_date:
+    - plugin: format_date
+      from_format: 'U'
+      to_format: 'Y-m-d\TH:i:s'
+      source: created
+
+destination:
+  plugin: 'entity_complete:node'
+  translations: true
+  default_bundle: commentary
+migration_dependencies:
+  optional:
+    - upgrade_d7_field_instance
