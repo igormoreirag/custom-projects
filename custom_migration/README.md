@@ -48,3 +48,8 @@
 ## After the migration
 
 - After the migrate, uninstal the module to update the pathalias language.
+
+MAINTAINERS
+Current maintainers for Drupal 11:
+
+Igor Goncalves (igorgoncalves) - https://www.drupal.org/u/igorgoncalves
