@@ -71,7 +71,8 @@ ddev yarn docroot/modules/custom/custom_base_theme_config build:css
 
 Compiled files are output to `public/css` and `public/js`.
 
-MAINTAINERS
+## MAINTAINERS
+
 Current maintainers for Drupal 11:
 
 Igor Goncalves (igorgoncalves) - https://www.drupal.org/u/igorgoncalves
